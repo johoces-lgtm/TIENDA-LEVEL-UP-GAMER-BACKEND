@@ -1,0 +1,43 @@
+name: levelup-dev
+
+services:
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: levelup
+      MYSQL_USER: levelup_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Falta DB_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysql -h 127.0.0.1 -u "$${MYSQL_USER}" -p"$${MYSQL_PASSWORD}" -D "$${MYSQL_DATABASE}" -e 'SELECT 1'
+      interval: 10s
+      timeout: 5s
+      retries: 15
+
+  backend:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/levelup
+      SPRING_DATASOURCE_USERNAME: levelup_app
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET}
+      APP_DEMO_PASSWORD: ${DEMO_PASSWORD:?Falta DEMO_PASSWORD}
+      APP_SEED_CATALOGO: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ../TIENDA-LEVEL-UP-GAMER-FRONTEND
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

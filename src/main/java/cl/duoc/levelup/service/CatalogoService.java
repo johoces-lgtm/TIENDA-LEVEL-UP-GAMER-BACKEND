@@ -171,7 +171,7 @@ public class CatalogoService {
         Long id,
         ProductoRequest datos
     ) {
-        Producto producto = buscarProducto(id);
+        Producto producto = buscarProductoBloqueado(id);
 
         if (!producto.getCodigo().equalsIgnoreCase(datos.codigo())) {
             throw new ResponseStatusException(
@@ -198,7 +198,7 @@ public class CatalogoService {
 
     @Transactional
     public void eliminarProducto(Long id) {
-        productos.delete(buscarProducto(id));
+        productos.delete(buscarProductoBloqueado(id));
     }
 
     // =========================
@@ -219,6 +219,12 @@ public class CatalogoService {
                 HttpStatus.BAD_REQUEST,
                 "La categoria indicada no existe."
             ));
+    }
+
+    private Producto buscarProductoBloqueado(Long id) {
+        return productos.findByIdForUpdate(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Producto no encontrado."));
     }
 
     private Producto buscarProducto(Long id) {

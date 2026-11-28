@@ -65,6 +65,10 @@ public class Producto {
         this.categoria = categoria;
     }
 
+    public void descontarStock(int cantidad) {
+        this.stock -= cantidad;
+    }
+
     public Long getId() {
         return id;
     }

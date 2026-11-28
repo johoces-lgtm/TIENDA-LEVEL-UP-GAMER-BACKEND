@@ -31,6 +31,8 @@ services:
       SPRING_DATASOURCE_USERNAME: levelup_app
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD}
 
+      APP_SEED_CATALOGO: ${SEED_CATALOGO:-false}
+
     ports:
       - "127.0.0.1:8080:8080"
 

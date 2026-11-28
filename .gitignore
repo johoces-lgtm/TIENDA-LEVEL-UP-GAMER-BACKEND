@@ -1,0 +1,21 @@
+# Maven
+target/
+*.class
+*.jar
+
+# Configuraciones locales
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

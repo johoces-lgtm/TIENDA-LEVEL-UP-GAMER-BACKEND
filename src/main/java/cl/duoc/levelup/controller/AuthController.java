@@ -52,4 +52,27 @@ public class AuthController {
     public List<UsuarioResponse> listar() {
         return servicio.listarUsuarios();
     }
+
+    @GetMapping("/usuarios/{id}")
+    @SecurityRequirement(name = "bearerAuth")
+    public UsuarioResponse obtener(@PathVariable Long id) {
+        return servicio.obtenerUsuario(id);
+    }
+
+    @PutMapping("/usuarios/{id}")
+    @SecurityRequirement(name = "bearerAuth")
+    public UsuarioResponse actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody UsuarioGestionRequest datos,
+            @AuthenticationPrincipal Jwt jwt) {
+        return servicio.actualizarUsuario(id, datos, jwt.getSubject());
+    }
+
+    @DeleteMapping("/usuarios/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @SecurityRequirement(name = "bearerAuth")
+    public void eliminar(@PathVariable Long id,
+            @AuthenticationPrincipal Jwt jwt) {
+        servicio.desactivarUsuario(id, jwt.getSubject());
+    }
 }

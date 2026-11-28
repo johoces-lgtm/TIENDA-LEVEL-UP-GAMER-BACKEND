@@ -147,6 +147,52 @@ public class AuthService {
             .map(this::respuesta).toList();
     }
 
+    public UsuarioResponse obtenerUsuario(Long id) {
+        return respuesta(buscarPorId(id));
+    }
+
+    @Transactional
+    public UsuarioResponse actualizarUsuario(
+            Long id, UsuarioGestionRequest datos, String actor) {
+
+        Usuario usuario = buscarPorId(id);
+
+        if (usuario.getCorreo().equalsIgnoreCase(actor)
+                && (!datos.activo() || datos.rol() != Rol.ADMIN)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "No puedes quitar tus propios permisos administrativos");
+        }
+
+        usuario.actualizarGestion(
+            datos.nombre().trim(),
+            datos.rol(),
+            datos.activo()
+        );
+
+        return respuesta(usuarios.save(usuario));
+    }
+
+    @Transactional
+    public void desactivarUsuario(Long id, String actor) {
+        Usuario usuario = buscarPorId(id);
+
+        if (usuario.getCorreo().equalsIgnoreCase(actor)) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "No puedes desactivar tu propia cuenta");
+        }
+
+        usuario.actualizarGestion(
+            usuario.getNombre(), usuario.getRol(), false);
+    }
+
+    private Usuario buscarPorId(Long id) {
+        return usuarios.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Usuario no encontrado"));
+    }
+
     private Usuario buscarUsuario(String correo) {
         return usuarios.findByCorreoIgnoreCase(correo)
             .orElseThrow(() -> new ResponseStatusException(
@@ -155,6 +201,6 @@ public class AuthService {
 
     private UsuarioResponse respuesta(Usuario u) {
         return new UsuarioResponse(
-            u.getId(), u.getNombre(), u.getCorreo(), u.getRol().name());
+            u.getId(), u.getNombre(), u.getCorreo(), u.getRol().name(), u.isActivo());
     }
 }

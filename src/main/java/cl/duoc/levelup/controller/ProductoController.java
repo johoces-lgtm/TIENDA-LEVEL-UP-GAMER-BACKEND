@@ -38,6 +38,7 @@ public class ProductoController {
         return servicio.obtenerPorCodigo(codigo);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ProductoResponse crear(
@@ -46,6 +47,7 @@ public class ProductoController {
         return servicio.crearProducto(datos);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{id}")
     public ProductoResponse actualizar(
         @PathVariable Long id,
@@ -54,6 +56,7 @@ public class ProductoController {
         return servicio.actualizarProducto(id, datos);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id) {

@@ -29,10 +29,17 @@ public final class AuthDtos {
         @NotBlank String comuna
     ) {}
 
+    public record UsuarioGestionRequest(
+        @NotBlank @Size(max = 100) String nombre,
+        @NotNull cl.duoc.levelup.model.Usuario.Rol rol,
+        @NotNull Boolean activo
+    ) {}
+
     public record UsuarioResponse(
         Long id,
         String nombre,
         String correo,
-        String rol
+        String rol,
+        boolean activo
     ) {}
 }

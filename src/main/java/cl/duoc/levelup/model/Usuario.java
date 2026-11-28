@@ -57,6 +57,12 @@ public class Usuario {
         this.rol = rol;
     }
 
+    public void actualizarGestion(String nombre, Rol rol, boolean activo) {
+        this.nombre = nombre;
+        this.rol = rol;
+        this.activo = activo;
+    }
+
     public Long getId() { return id; }
     public String getRun() { return run; }
     public String getNombre() { return nombre; }

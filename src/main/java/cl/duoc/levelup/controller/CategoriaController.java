@@ -31,6 +31,7 @@ public class CategoriaController {
         return servicio.obtenerCategoria(id);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CategoriaResponse crear(
@@ -39,6 +40,7 @@ public class CategoriaController {
         return servicio.crearCategoria(datos);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{id}")
     public CategoriaResponse actualizar(
         @PathVariable Long id,
@@ -47,6 +49,7 @@ public class CategoriaController {
         return servicio.actualizarCategoria(id, datos);
     }
 
+    @io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminar(@PathVariable Long id) {
